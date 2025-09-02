@@ -1,0 +1,307 @@
+/* Estilos generales y modernos */
+:root {
+    --primary-color: #3498db;
+    --primary-hover: #2980b9;
+    --danger-color: #e74c3c;
+    --danger-hover: #c0392b;
+    --light-gray: #f4f7f9;
+    --medium-gray: #ecf0f1;
+    --dark-gray: #7f8c8d;
+    --text-primary: #2c3e50;
+    --text-secondary: #34495e;
+    --white: #fff;
+    --border-radius: 8px;
+    --shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    background-color: var(--light-gray);
+    color: var(--text-primary);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header h1 {
+    text-align: center;
+    color: var(--text-primary);
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+h2 {
+    color: var(--text-secondary);
+    border-bottom: 2px solid var(--medium-gray);
+    padding-bottom: 10px;
+    font-size: 1.4em;
+}
+
+#main-view main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.section {
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.list-container {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    max-height: 65vh;
+    overflow-y: auto;
+    border: 1px solid var(--medium-gray);
+    border-radius: 5px;
+}
+
+.list-item {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--medium-gray);
+    transition: background-color 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+.list-item:last-child { border-bottom: none; }
+.list-item:hover { background-color: #f8f9f9; }
+
+.list-item h4 {
+    margin: 0 0 5px 0;
+    color: var(--primary-hover);
+    font-weight: 600;
+}
+
+.list-item p {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--dark-gray);
+}
+
+button {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    padding: 12px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 500;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+button:hover { background-color: var(--primary-hover); }
+button:active { transform: scale(0.98); }
+
+.full-width-btn {
+    width: 100%;
+    padding: 14px;
+}
+
+.delete-btn { background-color: var(--danger-color); }
+.delete-btn:hover { background-color: var(--danger-hover); }
+
+.view-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+.view-header h2 { border-bottom: none; padding-bottom: 0; }
+#back-to-main-btn { background-color: #95a5a6; }
+#back-to-main-btn:hover { background-color: #7f8c8d; }
+
+/* --- Estilos de Modal Mejorados --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+    background-color: var(--white);
+    margin: 5% auto;
+    padding: 30px 40px;
+    border: none;
+    width: 90%;
+    max-width: 550px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    position: relative;
+    animation: slide-down 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes slide-down {
+    from { transform: translateY(-40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.close-btn {
+    color: #aaa;
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.close-btn:hover { color: #333; }
+
+form input, form select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 1em;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+form input:focus, form select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    user-select: none;
+}
+.checkbox-label input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 15px;
+}
+.form-buttons button { min-width: 120px; }
+#delete-client-btn, #delete-cita-btn, #delete-patient-btn {
+    margin-right: auto;
+}
+
+/* --- Media Queries para Responsividad --- */
+
+/* Tablet y Móvil */
+@media (max-width: 850px) {
+    #main-view main {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+}
+
+/* Solo Móvil */
+@media (max-width: 768px) {
+    body {
+        padding: 0;
+        background-color: var(--white);
+    }
+
+    .container {
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+    }
+    
+    .section {
+        box-shadow: none;
+        border-radius: 0;
+        padding: 20px 15px;
+        border-bottom: 10px solid var(--light-gray);
+    }
+
+    header h1 {
+        font-size: 1.6em;
+        margin-bottom: 20px;
+        padding-top: 15px;
+    }
+
+    .list-container {
+        max-height: none; /* Sin altura máxima en móvil */
+        border: none;
+        margin-top: 15px;
+    }
+    
+    .list-item { padding: 15px 5px; }
+
+    /* Modal a pantalla completa en móvil */
+    .modal {
+        padding-top: 0;
+        background-color: var(--white);
+    }
+
+    .modal-content {
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        animation: none;
+    }
+    
+    .modal-content form {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .modal-content form .form-content {
+        flex-grow: 1;
+        overflow-y: auto; /* Scroll si el form es muy largo */
+    }
+
+    .close-btn {
+        position: static;
+        text-align: right;
+        font-size: 40px;
+        padding: 0 10px;
+        margin-bottom: 10px;
+    }
+
+    .form-buttons {
+        flex-direction: column-reverse;
+        width: 100%;
+        gap: 15px;
+        margin-top: auto; /* Empuja los botones al final */
+        padding-top: 20px;
+    }
+
+    .form-buttons button {
+        width: 100%;
+        min-width: 0;
+        padding: 15px;
+        font-size: 1.1em;
+    }
+
+    #delete-client-btn, #delete-cita-btn, #delete-patient-btn {
+        margin-right: 0;
+    }
+}
